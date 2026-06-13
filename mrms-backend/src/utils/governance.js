@@ -14,7 +14,7 @@ const STATUS_TRANSITIONS = {
   Approved:    ['Final'],
   Final:       ['Issued'],
   Issued:      [],                             // Terminal
-  Cancelled:   [],                             // Terminal
+  Cancelled:   []                             // Terminal
 };
 
 /**
@@ -112,7 +112,7 @@ const GOV = {
   generateReportNumber(templateCode, sequenceNum) {
     const year = new Date().getFullYear();
     return `${templateCode}-${year}-${String(sequenceNum).padStart(6, '0')}`;
-  },
+  }
 };
 
 module.exports = { GOV, STATUS_TRANSITIONS, IMMUTABLE_STATUSES, APPROVAL_ROLES, ISSUE_ROLES };

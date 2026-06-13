@@ -28,14 +28,26 @@ async function seed() {
 
     // ─── Departments ───
     const depts = [
-      ['SURGERY', 'قسم الجراحة', 'Surgery Department'],
-      ['INTERNAL', 'اقسام الباطنة', 'Internal Medicine'],
-      ['OBGYN', 'النساء والولادة', 'Obstetrics & Gynecology'],
-      ['ORTHO', 'العظام', 'Orthopedics'],
+      ['ADMIN', 'مكتب مدير مجمع الملك فيصل', 'Director Office'],
+      ['MED_ADMIN', 'الإدارة الطبية', 'Medical Administration'],
       ['ER', 'قسم الطوارئ', 'Emergency Department'],
-      ['MED_REPORTS', 'قسم التقارير الطبية', 'Medical Reports'],
-      ['ICU', 'العناية المركزة كبار', 'Adult ICU'],
-      ['PICU', 'العناية مركزة اطفال', 'Pediatric ICU'],
+      ['SURGERY', 'قسم الجراحة', 'Surgery Department'],
+      ['INT_MED', 'اقسام الباطنة', 'Internal Medicine'],
+      ['OB_GYN', 'النساء والولادة', 'OB/GYN'],
+      ['PEDIATRICS', 'قسم الأطفال', 'Pediatrics'],
+      ['ORTHO', 'العظام', 'Orthopedics'],
+      ['ICU_ADULT', 'العناية المركزة كبار', 'Adult ICU'],
+      ['ICU_PED', 'العناية المركزة أطفال', 'Pediatric ICU'],
+      ['OPTICS', 'البصريات', 'Optics'],
+      ['OPHTH', 'العيون', 'Ophthalmology'],
+      ['CLINICS', 'قسم العيادات', 'Clinics'],
+      ['MED_REPORTS', 'التقارير الطبية', 'Medical Reports'],
+      ['MED_RECORDS', 'السجلات الطبية', 'Medical Records'],
+      ['LAB', 'قسم المختبر', 'Laboratory'],
+      ['RADIOLOGY', 'أقسام الأشعة', 'Radiology'],
+      ['PHARMACY', 'قسم الصيدلية', 'Pharmacy'],
+      ['HR', 'الموارد البشرية', 'Human Resources'],
+      ['IT', 'تقنية المعلومات', 'IT / e-Health']
     ];
     const deptMap = {};
     for (const [code, ar, en] of depts) {
@@ -54,7 +66,7 @@ async function seed() {
       ['MedicalDirector', 'مدير طبي', false],
       ['HospitalDirector', 'مدير المجمع', false],
       ['ReportOfficer', 'موظف تقارير طبية', false],
-      ['DataEntry', 'مدخل بيانات', false],
+      ['DataEntry', 'مدخل بيانات', false]
     ];
     const roleMap = {};
     for (const [name, nameAr, isSystem] of roles) {
@@ -79,7 +91,7 @@ async function seed() {
       ['MANAGE_USERS', 'إدارة المستخدمين', 'Manage Users', 'admin'],
       ['MANAGE_STAFF', 'إدارة الموظفين', 'Manage Staff', 'admin'],
       ['MANAGE_PATIENTS', 'إدارة المرضى', 'Manage Patients', 'admin'],
-      ['MANAGE_DATA', 'إدارة البيانات المرجعية', 'Manage Reference Data', 'admin'],
+      ['MANAGE_DATA', 'إدارة البيانات المرجعية', 'Manage Reference Data', 'admin']
     ];
     const permMap = {};
     for (const [code, ar, en, mod] of perms) {
@@ -98,7 +110,7 @@ async function seed() {
       MedicalDirector: ['VIEW_REPORT', 'APPROVE_REPORT', 'ISSUE_REPORT', 'VIEW_AUDIT'],
       HospitalDirector: ['VIEW_REPORT', 'APPROVE_REPORT', 'ISSUE_REPORT', 'VIEW_AUDIT'],
       ReportOfficer: ['CREATE_REPORT', 'EDIT_REPORT', 'VIEW_REPORT', 'ENTER_REPORT_ON_BEHALF', 'MANAGE_PATIENTS'],
-      DataEntry: ['CREATE_REPORT', 'EDIT_REPORT', 'VIEW_REPORT', 'ENTER_REPORT_ON_BEHALF'],
+      DataEntry: ['CREATE_REPORT', 'EDIT_REPORT', 'VIEW_REPORT', 'ENTER_REPORT_ON_BEHALF']
     };
     for (const [role, permCodes] of Object.entries(rolePerms)) {
       for (const code of permCodes) {
@@ -114,9 +126,12 @@ async function seed() {
       ['dr.emad', 'dr.emad@kfmc.sa', hash],
       ['dr.amal', 'dr.amal@kfmc.sa', hash],
       ['depthead', 'depthead@kfmc.sa', hash],
+      ['meddir', 'meddir@kfmc.sa', hash],
       ['director', 'director@kfmc.sa', hash],
+      ['dr.hassan', 'dr.hassan@kfmc.sa', hash],
+      ['dr.mona', 'dr.mona@kfmc.sa', hash],
       ['reports.officer', 'reports@kfmc.sa', hash],
-      ['admin', 'admin@kfmc.sa', hash],
+      ['admin', 'admin@kfmc.sa', hash]
     ];
     const userMap = {};
     for (const [username, email, pw] of usersData) {
@@ -132,9 +147,12 @@ async function seed() {
       'dr.emad': ['Doctor'],
       'dr.amal': ['Doctor'],
       'depthead': ['DeptHead'],
+      'meddir': ['MedicalDirector'],
       'director': ['HospitalDirector'],
+      'dr.hassan': ['Doctor'],
+      'dr.mona': ['Doctor'],
       'reports.officer': ['ReportOfficer'],
-      'admin': ['Admin'],
+      'admin': ['Admin']
     };
     for (const [username, roleNames] of Object.entries(userRolesMap)) {
       for (const roleName of roleNames) {
@@ -145,11 +163,14 @@ async function seed() {
 
     // ─── GA-01: Staff (Hospital Employee Identity) ───
     const staffData = [
-      ['dr.emad', 'EMP-001', 'د. عماد عمار الاتيبي', 'Dr. Emad Ammar', 'SURGERY', 'جراحة عامة', 'General Surgery', 'Physcians', '12345'],
-      ['dr.amal', 'EMP-002', 'د. أمل عبدالله باكر', 'Dr. Amal Abdullah', 'OBGYN', 'استشاري نساء وولادة', 'Obstetrics & Gynecology', 'Physcians', '12346'],
-      ['depthead', 'EMP-003', 'د. أحمد محمد العتيبي', 'Dr. Ahmad Al-Otaibi', 'SURGERY', 'رئيس قسم الجراحة', 'Head of Surgery', 'Physcians', '12347'],
-      ['director', 'EMP-004', 'د. خالد بن وصل الله الثمالي', 'Dr. Khalid Al-Thamali', null, 'مدير المجمع', 'Hospital Director', 'Administrators', '12348'],
-      ['reports.officer', 'EMP-005', 'سارة أحمد الحربي', 'Sarah Al-Harbi', 'MED_REPORTS', 'موظفة تقارير طبية', 'Reports Officer', 'Administrators', null],
+      ['dr.emad', 'EMP-001', 'د. عماد عمار الأتيهبي', 'Dr. Emad Al-Atihibi', 'MED_REPORTS', 'طبيب التقارير الطبية', 'Medical Reports Physician', 'Physicians', '12345'],
+      ['dr.amal', 'EMP-002', 'د. أمل عبدالله باكر', 'Dr. Amal Abdullah Baker', 'OB_GYN', 'استشاري نساء وولادة', 'OB/GYN Consultant', 'Physicians', '12346'],
+      ['depthead', 'EMP-003', 'د. سعد المحمدي', 'Dr. Saad Al-Mohammadi', 'SURGERY', 'رئيس قسم الجراحة', 'Head of Surgery', 'Physicians', '12347'],
+      ['meddir', 'EMP-004', 'د. فهد العتيبي', 'Dr. Fahd Al-Otaibi', 'MED_ADMIN', 'المدير الطبي', 'Medical Director', 'Physicians', '12348'],
+      ['director', 'EMP-005', 'د. خالد بن وصل الله الثمالي', 'Dr. Khalid Al-Thamali', 'ADMIN', 'مدير المجمع', 'Hospital Director', 'Physicians', '12349'],
+      ['dr.hassan', 'EMP-006', 'د. حسن عبدالرحمن الغامدي', 'Dr. Hassan Al-Ghamdi', 'PEDIATRICS', 'طب الأطفال', 'Pediatrics', 'Physicians', '12350'],
+      ['dr.mona', 'EMP-007', 'د. منى سعيد الحارثي', 'Dr. Mona Al-Harthi', 'ER', 'طب الطوارئ', 'Emergency Medicine', 'Physicians', '12351'],
+      ['reports.officer', 'EMP-008', 'سارة أحمد الحربي', 'Sarah Al-Harbi', 'MED_REPORTS', 'موظفة تقارير طبية', 'Reports Officer', 'Administrators', null]
     ];
     const staffMap = {};
     for (const [username, empNum, ar, en, deptCode, specAr, specEn, cat, scfhs] of staffData) {
@@ -169,7 +190,7 @@ async function seed() {
       ['CONSENT', 'نموذج موافقة/طلب', 'Consent/Request Form', '📝', '#059669', 15, 2],
       ['DETAILED', 'تقرير طبي مفصل', 'Detailed Medical Report', '📑', '#7C3AED', 30, 3],
       ['ALTERNATIVE', 'تقرير طبي بديل', 'Alternative Medical Report', '📄', '#D97706', 20, 2],
-      ['TRAUMA', 'تقرير الحالات الإصابية', 'Traumatic Medical Report', '🚑', '#DC2626', 45, 3],
+      ['TRAUMA', 'تقرير الحالات الإصابية', 'Traumatic Medical Report', '🚑', '#DC2626', 45, 3]
     ];
     const tmplMap = {};
     for (const [code, ar, en, icon, color, fields, levels] of templates) {
@@ -185,7 +206,7 @@ async function seed() {
     const patientsData = [
       ['102030', 'نورة مسفر غازي الأحمدي', '1045454888', 'أنثى', 47, 'سعودية'],
       ['192010', 'عبدالله عواض رجاء الذيابي', '1077979950', 'ذكر', 32, 'سعودي'],
-      ['301045', 'فاطمة علي الزهراني', '1088776655', 'أنثى', 29, 'سعودية'],
+      ['301045', 'فاطمة علي الزهراني', '1088776655', 'أنثى', 29, 'سعودية']
     ];
     const patientMap = {};
     for (const [mrn, name, idNum, gender, age, nat] of patientsData) {
@@ -211,7 +232,7 @@ async function seed() {
     `, [
       'MEDICAL-2026-000001', tmplMap.MEDICAL, patientMap['102030'], facility.id, deptMap.OBGYN,
       userMap['reports.officer'], staffMap['dr.amal'],
-      staffMap['depthead'], staffMap['director'],
+      staffMap['depthead'], staffMap['director']
     ]);
 
     await query(`
@@ -223,7 +244,7 @@ async function seed() {
       ON CONFLICT (report_number) DO NOTHING
     `, [
       'TRAUMA-2026-000001', tmplMap.TRAUMA, patientMap['192010'], facility.id, deptMap.SURGERY,
-      userMap['dr.emad'], staffMap['dr.emad'],
+      userMap['dr.emad'], staffMap['dr.emad']
     ]);
 
     console.log('\n✅ Seed complete!');

@@ -27,7 +27,7 @@ const errorHandler = (err, req, res, _next) => {
   // Default
   res.status(err.status || 500).json({
     success: false,
-    message: process.env.NODE_ENV === 'production' ? 'خطأ في الخادم' : err.message,
+    message: process.env.NODE_ENV === 'production' ? 'خطأ في الخادم' : err.message
   });
 };
 

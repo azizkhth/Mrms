@@ -8,7 +8,7 @@ const { query, getClient } = require('../config/db');
 const { GOV } = require('../utils/governance');
 const { logAudit, getAuditContext } = require('../middleware/audit');
 const { success, error, paginated, toHijri, safeInt } = require('../utils/helpers');
-const { v4: uuidv4 } = require('uuid');
+// uuid not required here
 
 // ─── LIST REPORTS ───
 const listReports = async (req, res, next) => {
@@ -61,7 +61,7 @@ const listReports = async (req, res, next) => {
     return paginated(res, {
       rows: result.rows,
       total: parseInt(countResult.rows[0].count),
-      page, limit,
+      page, limit
     });
   } catch (err) { next(err); }
 };
@@ -115,7 +115,7 @@ const getReport = async (req, res, next) => {
     await logAudit({
       ...getAuditContext(req),
       action: 'VIEW', tableName: 'reports', recordId: report.id,
-      details: `عرض التقرير ${report.report_number}`,
+      details: `عرض التقرير ${report.report_number}`
     });
 
     return success(res, report);
@@ -139,7 +139,7 @@ const createReport = async (req, res, next) => {
       fracturesCount, fracturesDetails, fracturesCause, otherTrauma,
       cureTime, expectedCureDays, generalHealth, disabledFunction,
       policeStation, policeRef, letterNo,
-      submitForReview,
+      submitForReview
     } = req.body;
 
     // Validate template
@@ -197,7 +197,7 @@ const createReport = async (req, res, next) => {
       fracturesCount ?? null, fracturesDetails, fracturesCause, otherTrauma,
       cureTime, expectedCureDays ?? null, generalHealth, disabledFunction,
       policeStation, policeRef, letterNo,
-      req.user.id,
+      req.user.id
     ]);
 
     const newReport = result.rows[0];
@@ -206,14 +206,14 @@ const createReport = async (req, res, next) => {
     await logAudit({
       ...getAuditContext(req),
       action: 'CREATE', tableName: 'reports', recordId: newReport.id,
-      details: `إنشاء تقرير ${reportNumber} — المريض: ${pat.rows[0].full_name_ar} — الطبيب المعالج: ${authorStaff.rows[0].full_name_ar}`,
+      details: `إنشاء تقرير ${reportNumber} — المريض: ${pat.rows[0].full_name_ar} — الطبيب المعالج: ${authorStaff.rows[0].full_name_ar}`
     });
 
     if (submitForReview) {
       await logAudit({
         ...getAuditContext(req),
         action: 'SUBMIT', tableName: 'reports', recordId: newReport.id,
-        details: `إرسال ${reportNumber} للتوقيع`,
+        details: `إرسال ${reportNumber} للتوقيع`
       });
     }
 
@@ -245,7 +245,7 @@ const updateReport = async (req, res, next) => {
       cutWoundsCount, cutWoundsDetails, cutWoundsCause,
       traumaticWoundsCount, traumaticWoundsDetails, traumaticWoundsCause,
       fracturesCount, fracturesDetails, fracturesCause, otherTrauma,
-      cureTime, expectedCureDays, generalHealth, disabledFunction,
+      cureTime, expectedCureDays, generalHealth, disabledFunction
     } = req.body;
 
     await query(`
@@ -275,12 +275,12 @@ const updateReport = async (req, res, next) => {
       traumaticWoundsCount, traumaticWoundsDetails, traumaticWoundsCause,
       fracturesCount, fracturesDetails, fracturesCause, otherTrauma,
       cureTime, expectedCureDays, generalHealth, disabledFunction,
-      req.user.id, req.params.id,
+      req.user.id, req.params.id
     ]);
 
     await logAudit({
       ...getAuditContext(req), action: 'UPDATE', tableName: 'reports', recordId: req.params.id,
-      details: `تحديث التقرير ${r.report_number}`,
+      details: `تحديث التقرير ${r.report_number}`
     });
 
     return success(res, null, 'تم تحديث التقرير');
@@ -301,7 +301,7 @@ const submitForReview = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'SUBMIT', tableName: 'reports', recordId: r.id,
-      details: `إرسال ${r.report_number} للتوقيع`,
+      details: `إرسال ${r.report_number} للتوقيع`
     });
 
     return success(res, { status: 'UnderReview' }, 'تم إرسال التقرير للتوقيع');
@@ -338,7 +338,7 @@ const signReport = async (req, res, next) => {
     // GA-11: Audit
     await logAudit({
       ...getAuditContext(req), action: 'SIGN', tableName: 'reports', recordId: r.id,
-      details: `توقيع إلكتروني على ${r.report_number} — المسؤولية الطبية والقانونية: ${req.user.fullNameAr}`,
+      details: `توقيع إلكتروني على ${r.report_number} — المسؤولية الطبية والقانونية: ${req.user.fullNameAr}`
     });
 
     await client.query('COMMIT');
@@ -373,7 +373,7 @@ const approveReport = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'APPROVE', tableName: 'reports', recordId: r.id,
-      details: `اعتماد ${r.report_number} بواسطة ${req.user.fullNameAr}`,
+      details: `اعتماد ${r.report_number} بواسطة ${req.user.fullNameAr}`
     });
 
     await client.query('COMMIT');
@@ -402,7 +402,7 @@ const rejectReport = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'REJECT', tableName: 'reports', recordId: r.id,
-      details: `رفض ${r.report_number} — السبب: ${rejectionReason}`,
+      details: `رفض ${r.report_number} — السبب: ${rejectionReason}`
     });
 
     return success(res, { status: 'Draft' }, 'تم رفض التقرير');
@@ -423,7 +423,7 @@ const finalizeReport = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'FINALIZE', tableName: 'reports', recordId: r.id,
-      details: `إقفال نهائي ${r.report_number}`,
+      details: `إقفال نهائي ${r.report_number}`
     });
 
     return success(res, { status: 'Final' }, 'تم الإقفال النهائي');
@@ -456,7 +456,7 @@ const issueReport = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'ISSUE', tableName: 'reports', recordId: r.id,
-      details: `إصدار ${r.report_number} بواسطة ${req.user.fullNameAr}`,
+      details: `إصدار ${r.report_number} بواسطة ${req.user.fullNameAr}`
     });
 
     await client.query('COMMIT');
@@ -479,7 +479,7 @@ const deleteReport = async (req, res, next) => {
 
     await logAudit({
       ...getAuditContext(req), action: 'DELETE', tableName: 'reports', recordId: r.id,
-      details: `حذف منطقي ${r.report_number}`,
+      details: `حذف منطقي ${r.report_number}`
     });
 
     return success(res, null, 'تم حذف التقرير (حذف منطقي)');
@@ -508,5 +508,5 @@ const getStats = async (req, res, next) => {
 module.exports = {
   listReports, getReport, createReport, updateReport,
   submitForReview, signReport, approveReport, rejectReport,
-  finalizeReport, issueReport, deleteReport, getStats,
+  finalizeReport, issueReport, deleteReport, getStats
 };

@@ -18,7 +18,7 @@ const app = express();
 app.use(helmet());
 app.use(cors({
   origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
-  credentials: true,
+  credentials: true
 }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -28,7 +28,7 @@ app.use(morgan('combined'));
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 min
   max: 500,
-  message: { success: false, message: 'تم تجاوز الحد المسموح — حاول لاحقاً' },
+  message: { success: false, message: 'تم تجاوز الحد المسموح — حاول لاحقاً' }
 });
 app.use('/api/', limiter);
 
@@ -36,7 +36,7 @@ app.use('/api/', limiter);
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
-  message: { success: false, message: 'محاولات تسجيل دخول كثيرة — حاول بعد 15 دقيقة' },
+  message: { success: false, message: 'محاولات تسجيل دخول كثيرة — حاول بعد 15 دقيقة' }
 });
 app.use('/api/auth/login', authLimiter);
 
@@ -62,10 +62,10 @@ app.get('/api/health', (req, res) => {
       'GA-10': 'Multi-level signature trail ✅',
       'GA-11': 'Immutable audit logs ✅',
       'GA-20': 'Central governance engine ✅',
-      'GA-21': 'Soft delete only ✅',
+      'GA-21': 'Soft delete only ✅'
     },
     uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
+    timestamp: new Date().toISOString()
   });
 });
 

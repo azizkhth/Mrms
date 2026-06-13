@@ -1,0 +1,37 @@
+name: Lint
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install backend dependencies
+        working-directory: mrms-backend
+        run: |
+          if [ -f package-lock.json ] || [ -f package.json ]; then
+            npm ci
+          fi
+
+      - name: Run ESLint
+        run: |
+          npx eslint@8 "MRMS_App.jsx" "mrms-backend/src/**/*.js"
+
+      - name: Run backend tests
+        working-directory: mrms-backend
+        run: |
+          npm ci
+          npm test

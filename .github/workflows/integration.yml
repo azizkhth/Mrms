@@ -1,0 +1,68 @@
+name: Integration
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  integration:
+    name: Docker Compose + Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── Build & start the full stack ────────────────────────────────────
+      - name: Build images
+        run: docker compose build --no-cache
+
+      - name: Start services
+        run: docker compose up -d
+
+      # ── Wait for the API to report healthy ──────────────────────────────
+      - name: Wait for API health
+        timeout-minutes: 3
+        run: |
+          echo "Waiting for API to become healthy..."
+          for i in $(seq 1 36); do
+            STATUS=$(curl -sf http://localhost:4000/api/health | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('success',''))" 2>/dev/null || echo "")
+            if [ "$STATUS" = "True" ]; then
+              echo "API is healthy ✅"
+              break
+            fi
+            echo "  attempt $i — not ready yet, waiting 5s..."
+            sleep 5
+          done
+          # Final check — fail the job if still not up
+          curl -f http://localhost:4000/api/health
+
+      # ── Run smoke tests ─────────────────────────────────────────────────
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: mrms-backend/package-lock.json
+
+      - name: Install backend dev dependencies
+        working-directory: mrms-backend
+        run: npm ci
+
+      - name: Run smoke tests
+        working-directory: mrms-backend
+        env:
+          API_BASE_URL: http://localhost:4000
+        run: npm run test:smoke
+
+      # ── Collect logs on failure ─────────────────────────────────────────
+      - name: Dump container logs (on failure)
+        if: failure()
+        run: docker compose logs --no-color
+
+      # ── Always tear down ────────────────────────────────────────────────
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

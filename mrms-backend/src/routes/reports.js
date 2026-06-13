@@ -3,7 +3,6 @@
 // ═══════════════════════════════════════════════
 const router = require('express').Router();
 const { authenticate } = require('../middleware/auth');
-const { requireRole, requirePermission } = require('../middleware/rbac');
 const { auditMiddleware } = require('../middleware/audit');
 const ctrl = require('../controllers/reportsController');
 

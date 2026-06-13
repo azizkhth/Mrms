@@ -165,6 +165,47 @@ mrms-backend/
         └── seed.js                  # Sample data
 ```
 
+## Departments and Doctors
+
+### Departments (sample list)
+
+- `ADMIN` — مكتب مدير مجمع الملك فيصل
+- `MED_ADMIN` — الإدارة الطبية
+- `ER` — قسم الطوارئ
+- `SURGERY` — قسم الجراحة
+- `INT_MED` — اقسام الباطنة
+- `OB_GYN` — النساء والولادة
+- `PEDIATRICS` — قسم الأطفال
+- `ORTHO` — العظام
+- `ICU_ADULT` — العناية المركزة كبار
+- `ICU_PED` — العناية المركزة أطفال
+- `OPTICS` — البصريات
+- `OPHTH` — العيون
+- `CLINICS` — قسم العيادات
+- `MED_REPORTS` — التقارير الطبية
+- `MED_RECORDS` — السجلات الطبية
+- `LAB` — قسم المختبر
+- `RADIOLOGY` — أقسام الأشعة
+- `PHARMACY` — قسم الصيدلية
+- `HR` — الموارد البشرية
+- `IT` — تقنية المعلومات
+
+### Doctors by department (sample doctors)
+
+- `النساء والولادة` — د. أمل عبدالله باكر (Dr. Amal Baker)
+- `التقارير الطبية` — د. عماد عمار الأتيهبي (Dr. Emad Al-Atihibi)
+- `الجراحة` — د. سعد المحمدي (Dr. Saad Al-Mohammadi)
+- `الإدارة الطبية` — د. فهد العتيبي (Dr. Fahd Al-Otaibi)
+- `الإدارة` — د. خالد بن وصل الله الثمالي (Dr. Khalid Al-Thamali)
+- `الأطفال` — د. حسن عبدالرحمن الغامدي (Dr. Hassan Al-Ghamdi)
+- `الطوارئ` — د. منى سعيد الحارثي (Dr. Mona Al-Harthi)
+
+### API Endpoint
+
+- `GET /api/data/departments/doctors` — returns all active departments with assigned active staff members in each department.
+
+> The above lists are based on the sample data currently defined in `MRMS_App.jsx`.
+
 ## Database Tables (15)
 
 | # | Table | Purpose |

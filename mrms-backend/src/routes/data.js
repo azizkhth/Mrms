@@ -11,6 +11,7 @@ router.post('/lookups', requireAdmin, ctrl.createLookup);
 
 // Departments
 router.get('/departments', ctrl.getDepartments);
+router.get('/departments/doctors', ctrl.getDepartmentDoctors);
 router.post('/departments', requireAdmin, ctrl.createDepartment);
 router.put('/departments/:id', requireAdmin, ctrl.updateDepartment);
 

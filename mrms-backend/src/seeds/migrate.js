@@ -375,14 +375,12 @@ async function migrate() {
     console.log('\n✅ Migration complete!');
   } catch (err) {
     console.error('❌ Migration failed:', err.message);
-  } finally {
-    await pool.end();
   }
 }
 
 if (require.main === module) {
   require('dotenv').config({ path: require('path').join(__dirname, '../../.env') });
-  migrate();
+  migrate().finally(() => pool.end());
 }
 
 module.exports = { migrate, SCHEMA };

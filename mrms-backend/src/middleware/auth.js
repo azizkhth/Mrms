@@ -52,7 +52,7 @@ const authenticate = async (req, res, next) => {
       specialtyAr: user.specialty_ar,
       scfhs: user.scfhs_number,
       roles: user.roles || [],
-      permissions: user.permissions || [],
+      permissions: user.permissions || []
     };
 
     next();

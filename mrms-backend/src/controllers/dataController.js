@@ -44,6 +44,36 @@ const getDepartments = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+const getDepartmentDoctors = async (req, res, next) => {
+  try {
+    const result = await query(`
+      SELECT d.id, d.code, d.name_ar, d.name_en, d.is_clinical,
+             COALESCE(JSON_AGG(
+               JSON_BUILD_OBJECT(
+                 'id', s.id,
+                 'employeeNumber', s.employee_number,
+                 'fullNameAr', s.full_name_ar,
+                 'fullNameEn', s.full_name_en,
+                 'specialtyAr', s.specialty_ar,
+                 'specialtyEn', s.specialty_en,
+                 'category', s.category,
+                 'status', s.status,
+                 'scfhsNumber', s.scfhs_number,
+                 'scfhsExpiry', s.scfhs_expiry,
+                 'phone', s.phone,
+                 'email', s.email
+               )
+             ) FILTER (WHERE s.id IS NOT NULL), '[]') AS doctors
+      FROM departments d
+      LEFT JOIN staff s ON s.department_id = d.id AND s.is_active = true
+      WHERE d.is_active = true
+      GROUP BY d.id
+      ORDER BY d.name_ar
+    `);
+    return success(res, result.rows);
+  } catch (err) { next(err); }
+};
+
 const createDepartment = async (req, res, next) => {
   try {
     const { code, nameAr, nameEn, facilityId, isClinical } = req.body;
@@ -113,4 +143,4 @@ const getRoles = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-module.exports = { getLookups, createLookup, getDepartments, createDepartment, updateDepartment, getFacilities, getFacility, updateFacility, getRoles };
+module.exports = { getLookups, createLookup, getDepartments, getDepartmentDoctors, createDepartment, updateDepartment, getFacilities, getFacility, updateFacility, getRoles };

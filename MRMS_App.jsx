@@ -38,7 +38,7 @@ const GOV = {
     if (["Final", "Issued", "Cancelled"].includes(report.status)) return { ok: false, reason: "التقرير مُقفل — لا يمكن تعديله (GA-09)" };
     return { ok: true };
   },
-  canDelete: () => ({ ok: false, reason: "الحذف الفعلي غير مسموح — حذف منطقي فقط (GA-21)" }),
+  canDelete: () => ({ ok: false, reason: "الحذف الفعلي غير مسموح — حذف منطقي فقط (GA-21)" })
 };
 
 // ═══════════════════════════════════════
@@ -53,7 +53,7 @@ const initStaff = () => ({
   "STF-004": { id: "STF-004", name: "د. فهد العتيبي", nameEn: "Dr. Fahd Al-Otaibi", role: "MedicalDirector", roleAr: "المدير الطبي", dept: "الإدارة الطبية", deptEn: "Medical Admin", deptCode: "MED_ADMIN", avatar: "فع", specialty: "المدير الطبي", specialtyEn: "Medical Director", scfhs: "SC-2010-0891", phone: "0554445555", email: "fahd@kfmc.sa", idNum: "1077665544", category: "Physicians", status: "Active", createdAt: "2024-01-15" },
   "STF-005": { id: "STF-005", name: "د. خالد بن وصل الله الثمالي", nameEn: "Dr. Khalid Al-Thamali", role: "HospitalDirector", roleAr: "مدير المجمع", dept: "الإدارة", deptEn: "Administration", deptCode: "ADMIN", avatar: "خث", specialty: "مدير مجمع الملك فيصل الطبي بالطائف", specialtyEn: "Director KFMC", scfhs: "SC-2008-0215", phone: "0555556666", email: "khalid@kfmc.sa", idNum: "1088776655", category: "Physicians", status: "Active", createdAt: "2024-01-15" },
   "STF-006": { id: "STF-006", name: "د. حسن عبدالرحمن الغامدي", nameEn: "Dr. Hassan Al-Ghamdi", role: "Doctor", roleAr: "طبيب", dept: "الأطفال", deptEn: "Pediatrics", deptCode: "PEDIATRICS", avatar: "حغ", specialty: "طب الأطفال", specialtyEn: "Pediatrics", scfhs: "SC-2020-5567", phone: "0557778888", email: "hassan@kfmc.sa", idNum: "1033221100", category: "Physicians", status: "Active", createdAt: "2024-03-01" },
-  "STF-007": { id: "STF-007", name: "د. منى سعيد الحارثي", nameEn: "Dr. Mona Al-Harthi", role: "Doctor", roleAr: "طبيبة", dept: "الطوارئ", deptEn: "Emergency", deptCode: "ER", avatar: "مح", specialty: "طب الطوارئ", specialtyEn: "Emergency Medicine", scfhs: "SC-2021-6678", phone: "0558889999", email: "mona@kfmc.sa", idNum: "1099887766", category: "Physicians", status: "Active", createdAt: "2024-05-10" },
+  "STF-007": { id: "STF-007", name: "د. منى سعيد الحارثي", nameEn: "Dr. Mona Al-Harthi", role: "Doctor", roleAr: "طبيبة", dept: "الطوارئ", deptEn: "Emergency", deptCode: "ER", avatar: "مح", specialty: "طب الطوارئ", specialtyEn: "Emergency Medicine", scfhs: "SC-2021-6678", phone: "0558889999", email: "mona@kfmc.sa", idNum: "1099887766", category: "Physicians", status: "Active", createdAt: "2024-05-10" }
 });
 
 // ── GA-01: USERS TABLE (authentication identity only) ──
@@ -63,7 +63,7 @@ const initUsers = () => ({
   "depthead": { id: "USR-003", username: "depthead", staffId: "STF-003", name: "د. سعد المحمدي", nameEn: "Dr. Saad Al-Mohammadi", role: "DeptHead", roleAr: "رئيس القسم", dept: "الجراحة", deptEn: "Surgery", avatar: "سم", specialty: "رئيس قسم الجراحة", specialtyEn: "Head of Surgery", scfhs: "SC-2015-1102", phone: "0553334444", email: "saad@kfmc.sa", status: "Active", permissions: ["APPROVE_REPORT"] },
   "meddir": { id: "USR-004", username: "meddir", staffId: "STF-004", name: "د. فهد العتيبي", nameEn: "Dr. Fahd Al-Otaibi", role: "MedicalDirector", roleAr: "المدير الطبي", dept: "الإدارة الطبية", deptEn: "Medical Admin", avatar: "فع", specialty: "المدير الطبي", specialtyEn: "Medical Director", scfhs: "SC-2010-0891", phone: "0554445555", email: "fahd@kfmc.sa", status: "Active", permissions: ["APPROVE_REPORT"] },
   "director": { id: "USR-005", username: "director", staffId: "STF-005", name: "د. خالد بن وصل الله الثمالي", nameEn: "Dr. Khalid Al-Thamali", role: "HospitalDirector", roleAr: "مدير المجمع", dept: "الإدارة", deptEn: "Administration", avatar: "خث", specialty: "مدير مجمع الملك فيصل الطبي بالطائف", specialtyEn: "Director KFMC", scfhs: "SC-2008-0215", phone: "0555556666", email: "khalid@kfmc.sa", status: "Active", permissions: ["APPROVE_REPORT", "ISSUE_REPORT"] },
-  admin: { id: "USR-006", username: "admin", staffId: null, name: "مدير النظام", nameEn: "System Admin", role: "Admin", roleAr: "مدير النظام (فني)", dept: "تقنية المعلومات", deptEn: "IT", avatar: "من", specialty: "", specialtyEn: "", scfhs: "", phone: "0556667777", email: "admin@kfmc.sa", status: "Active", permissions: [] },
+  admin: { id: "USR-006", username: "admin", staffId: null, name: "مدير النظام", nameEn: "System Admin", role: "Admin", roleAr: "مدير النظام (فني)", dept: "تقنية المعلومات", deptEn: "IT", avatar: "من", specialty: "", specialtyEn: "", scfhs: "", phone: "0556667777", email: "admin@kfmc.sa", status: "Active", permissions: [] }
 });
 
 const initFacilityConfig = () => ({
@@ -84,7 +84,7 @@ const initFacilityConfig = () => ({
   directorTitle: "مدير مجمع الملك فيصل الطبي بالطائف",
   directorTitleLabel: "تصديق المشرف العام للمجمع",
   confidentiality: "هذا التقرير سري ولا يجوز نسخه أو توزيعه بدون إذن — This report is confidential",
-  stampImage: "",
+  stampImage: ""
 });
 
 const TEMPLATES = [
@@ -92,7 +92,7 @@ const TEMPLATES = [
   { code: "DETAILED", nameAr: "تقرير طبي مفصل", nameEn: "Detailed Medical Report", icon: "📑", color: "#7C3AED", fields: 30, levels: 3 },
   { code: "TRAUMA", nameAr: "تقرير طبي إصابي", nameEn: "Traumatic Medical Report", icon: "🚑", color: "#DC2626", fields: 45, levels: 3 },
   { code: "ALTERNATIVE", nameAr: "تقرير طبي بديل", nameEn: "Alternative Medical Report", icon: "📄", color: "#059669", fields: 20, levels: 2 },
-  { code: "CONSENT", nameAr: "نموذج موافقة/طلب", nameEn: "Consent/Request Form", icon: "✍️", color: "#D97706", fields: 15, levels: 2 },
+  { code: "CONSENT", nameAr: "نموذج موافقة/طلب", nameEn: "Consent/Request Form", icon: "✍️", color: "#D97706", fields: 15, levels: 2 }
 ];
 
 const initPatients = () => [
@@ -101,7 +101,7 @@ const initPatients = () => [
   { id: 3, mrn: "204965", name: "نورة سلطم غازي الزهراني", nameEn: "Noura Al-Zahrani", idNum: "1045454888", gender: "أنثى", genderEn: "Female", age: 48, nationality: "سعودية", phone: "0543216789", email: "", bloodType: "B+", maritalStatus: "متزوجة", address: "الطائف - حي الفيصلية", isActive: true },
   { id: 4, mrn: "187432", name: "فهد سعود المالكي", nameEn: "Fahd Al-Malki", idNum: "1087654321", gender: "ذكر", genderEn: "Male", age: 51, nationality: "سعودي", phone: "0567891234", email: "", bloodType: "AB+", maritalStatus: "متزوج", address: "الطائف - حي القمرية", isActive: true },
   { id: 5, mrn: "210087", name: "سارة أحمد الشريف", nameEn: "Sarah Al-Sharif", idNum: "1098765432", gender: "أنثى", genderEn: "Female", age: 34, nationality: "سعودية", phone: "0578965412", email: "", bloodType: "O-", maritalStatus: "عزباء", address: "الطائف - حي الشرقية", isActive: true },
-  { id: 6, mrn: "195620", name: "محمد علي القرشي", nameEn: "Mohammed Al-Qurashi", idNum: "1012398765", gender: "ذكر", genderEn: "Male", age: 38, nationality: "سعودي", phone: "0532147896", email: "", bloodType: "A-", maritalStatus: "متزوج", address: "الطائف - حي السلامة", isActive: true },
+  { id: 6, mrn: "195620", name: "محمد علي القرشي", nameEn: "Mohammed Al-Qurashi", idNum: "1012398765", gender: "ذكر", genderEn: "Male", age: 38, nationality: "سعودي", phone: "0532147896", email: "", bloodType: "A-", maritalStatus: "متزوج", address: "الطائف - حي السلامة", isActive: true }
 ];
 
 const initDoctors = () => [
@@ -111,7 +111,7 @@ const initDoctors = () => [
   { id: 4, username: "meddir", name: "د. فهد العتيبي", nameEn: "Dr. Fahd Al-Otaibi", idNum: "1077665544", specialty: "طب باطني", specialtyCode: "INT_MED", dept: "الإدارة الطبية", deptCode: "MED_ADMIN", role: "MedicalDirector", scfhs: "SC-2010-0891", scfhsExpiry: "2027-03-10", phone: "0554445555", email: "fahd@kfmc.sa", category: "Physicians", status: "Active" },
   { id: 5, username: "director", name: "د. خالد بن وصل الله الثمالي", nameEn: "Dr. Khalid Al-Thamali", idNum: "1088776655", specialty: "إدارة صحية", specialtyCode: "HEALTH_ADMIN", dept: "الإدارة", deptCode: "ADMIN", role: "HospitalDirector", scfhs: "SC-2008-0215", scfhsExpiry: "2027-01-01", phone: "0555556666", email: "khalid@kfmc.sa", category: "Physicians", status: "Active" },
   { id: 6, username: "dr.hassan", name: "د. حسن عبدالرحمن الغامدي", nameEn: "Dr. Hassan Al-Ghamdi", idNum: "1033221100", specialty: "طب الأطفال", specialtyCode: "PEDIATRICS", dept: "الأطفال", deptCode: "PEDIATRICS", role: "Doctor", scfhs: "SC-2020-5567", scfhsExpiry: "2027-08-15", phone: "0557778888", email: "hassan@kfmc.sa", category: "Physicians", status: "Active" },
-  { id: 7, username: "dr.mona", name: "د. منى سعيد الحارثي", nameEn: "Dr. Mona Al-Harthi", idNum: "1099887766", specialty: "طب الطوارئ", specialtyCode: "ER_MED", dept: "الطوارئ", deptCode: "ER", role: "Doctor", scfhs: "SC-2021-6678", scfhsExpiry: "2028-02-28", phone: "0558889999", email: "mona@kfmc.sa", category: "Physicians", status: "Active" },
+  { id: 7, username: "dr.mona", name: "د. منى سعيد الحارثي", nameEn: "Dr. Mona Al-Harthi", idNum: "1099887766", specialty: "طب الطوارئ", specialtyCode: "ER_MED", dept: "الطوارئ", deptCode: "ER", role: "Doctor", scfhs: "SC-2021-6678", scfhsExpiry: "2028-02-28", phone: "0558889999", email: "mona@kfmc.sa", category: "Physicians", status: "Active" }
 ];
 
 const initDepartments = () => [
@@ -134,7 +134,7 @@ const initDepartments = () => [
   { id: 17, code: "RADIOLOGY", nameAr: "أقسام الأشعة", nameEn: "Radiology", type: "Technical", isActive: true },
   { id: 18, code: "PHARMACY", nameAr: "قسم الصيدلية", nameEn: "Pharmacy", type: "Technical", isActive: true },
   { id: 19, code: "HR", nameAr: "الموارد البشرية", nameEn: "Human Resources", type: "Admin", isActive: true },
-  { id: 20, code: "IT", nameAr: "تقنية المعلومات", nameEn: "IT / e-Health", type: "Admin", isActive: true },
+  { id: 20, code: "IT", nameAr: "تقنية المعلومات", nameEn: "IT / e-Health", type: "Admin", isActive: true }
 ];
 
 const initSpecialties = () => [
@@ -157,11 +157,11 @@ const initSpecialties = () => [
   { id: 17, code: "PATHOLOGY", nameAr: "علم الأمراض", nameEn: "Pathology", category: "Diagnostic", isActive: true },
   { id: 18, code: "MED_REPORTS", nameAr: "التقارير الطبية", nameEn: "Medical Reports", category: "Support", isActive: true },
   { id: 19, code: "HEALTH_ADMIN", nameAr: "إدارة صحية", nameEn: "Health Administration", category: "Admin", isActive: true },
-  { id: 20, code: "FAMILY_MED", nameAr: "طب الأسرة", nameEn: "Family Medicine", category: "Primary", isActive: true },
+  { id: 20, code: "FAMILY_MED", nameAr: "طب الأسرة", nameEn: "Family Medicine", category: "Primary", isActive: true }
 ];
 
 const initNationalities = () => [
-  { code: "SA", nameAr: "سعودي", nameEn: "Saudi" }, { code: "EG", nameAr: "مصري", nameEn: "Egyptian" }, { code: "SY", nameAr: "سوري", nameEn: "Syrian" }, { code: "JO", nameAr: "أردني", nameEn: "Jordanian" }, { code: "PK", nameAr: "باكستاني", nameEn: "Pakistani" }, { code: "IN", nameAr: "هندي", nameEn: "Indian" }, { code: "PH", nameAr: "فلبيني", nameEn: "Philippine" }, { code: "BD", nameAr: "بنغلاديشي", nameEn: "Bangladeshi" }, { code: "SD", nameAr: "سوداني", nameEn: "Sudanese" }, { code: "YE", nameAr: "يمني", nameEn: "Yemeni" },
+  { code: "SA", nameAr: "سعودي", nameEn: "Saudi" }, { code: "EG", nameAr: "مصري", nameEn: "Egyptian" }, { code: "SY", nameAr: "سوري", nameEn: "Syrian" }, { code: "JO", nameAr: "أردني", nameEn: "Jordanian" }, { code: "PK", nameAr: "باكستاني", nameEn: "Pakistani" }, { code: "IN", nameAr: "هندي", nameEn: "Indian" }, { code: "PH", nameAr: "فلبيني", nameEn: "Philippine" }, { code: "BD", nameAr: "بنغلاديشي", nameEn: "Bangladeshi" }, { code: "SD", nameAr: "سوداني", nameEn: "Sudanese" }, { code: "YE", nameAr: "يمني", nameEn: "Yemeni" }
 ];
 
 const CATEGORIES = ["Physicians", "Nursing", "Dental", "Technicians", "Professionals", "Health Assistant", "Administrators", "OTHERS"];
@@ -176,7 +176,7 @@ const initReports = () => [
   { id: "RPT-004", number: "DETAILED-2026-000001", template: "DETAILED", patientId: 4, status: "Draft", enteredByUser: "dr.emad", authoredByStaff: "depthead", signedByStaff: null, signedAt: null, approvedByStaff: null, approvedAt: null, issuedByStaff: null, issuedAt: null, dept: "الجراحة", date: "2026-02-05", diagnosis: "", treatment: "", createdAt: "2026-02-05T11:30:00" },
   { id: "RPT-005", number: "TRAUMA-2026-000002", template: "TRAUMA", patientId: 5, status: "Approved", enteredByUser: "dr.emad", authoredByStaff: "dr.emad", signedByStaff: "dr.emad", signedAt: "2026-01-28T16:00:00", approvedByStaff: "meddir", approvedAt: "2026-01-29T10:15:00", issuedByStaff: null, issuedAt: null, dept: "الطوارئ", date: "2026-01-28", dateHijri: "١٤٤٧/٧/٢٨", diagnosis: "كسر في عظم الساعد الأيمن", treatment: "جبيرة وتثبيت ومتابعة", cureTime: "أكثر من ١٥ يوم", admDate: "2026-01-28", disDate: "2026-01-28", recipient: "مدير مركز شرطة الحوية", policeRef: "١٧٢٣٥٠٣٩٧١", createdAt: "2026-01-28T08:00:00" },
   { id: "RPT-006", number: "CONSENT-2026-000001", template: "CONSENT", patientId: 6, status: "Issued", enteredByUser: "dr.emad", authoredByStaff: "dr.amal", signedByStaff: "dr.amal", signedAt: "2026-01-20T09:15:00", approvedByStaff: "director", approvedAt: "2026-01-20T14:30:00", issuedByStaff: "director", issuedAt: "2026-01-21T08:00:00", dept: "النساء والولادة", date: "2026-01-20", dateHijri: "١٤٤٧/٧/٢٠", diagnosis: "طلب تقرير طبي", recipient: "الجهة المختصة", createdAt: "2026-01-20T07:45:00" },
-  { id: "RPT-007", number: "GENERAL-2026-000003", template: "GENERAL", patientId: 1, status: "Draft", enteredByUser: "dr.emad", authoredByStaff: "depthead", signedByStaff: null, signedAt: null, approvedByStaff: null, approvedAt: null, issuedByStaff: null, issuedAt: null, dept: "الجراحة", date: "2026-02-07", diagnosis: "", treatment: "", createdAt: "2026-02-07T13:00:00" },
+  { id: "RPT-007", number: "GENERAL-2026-000003", template: "GENERAL", patientId: 1, status: "Draft", enteredByUser: "dr.emad", authoredByStaff: "depthead", signedByStaff: null, signedAt: null, approvedByStaff: null, approvedAt: null, issuedByStaff: null, issuedAt: null, dept: "الجراحة", date: "2026-02-07", diagnosis: "", treatment: "", createdAt: "2026-02-07T13:00:00" }
 ];
 
 // ── GA-10: REPORT SIGNATURES TABLE ──
@@ -188,7 +188,7 @@ const initSignatures = () => [
   { id: "SIG-005", reportId: "RPT-005", staffUsername: "dr.emad", staffName: "د. عماد عمار الأتيهبي", role: "ReportOfficer", level: 1, type: "SIGN", timestamp: "2026-01-28T16:00:00" },
   { id: "SIG-006", reportId: "RPT-005", staffUsername: "meddir", staffName: "د. فهد العتيبي", role: "MedicalDirector", level: 2, type: "APPROVE", timestamp: "2026-01-29T10:15:00" },
   { id: "SIG-007", reportId: "RPT-006", staffUsername: "dr.amal", staffName: "د. أمل عبدالله باكر", role: "Doctor", level: 1, type: "SIGN", timestamp: "2026-01-20T09:15:00" },
-  { id: "SIG-008", reportId: "RPT-006", staffUsername: "director", staffName: "د. خالد بن وصل الله الثمالي", role: "HospitalDirector", level: 2, type: "APPROVE", timestamp: "2026-01-20T14:30:00" },
+  { id: "SIG-008", reportId: "RPT-006", staffUsername: "director", staffName: "د. خالد بن وصل الله الثمالي", role: "HospitalDirector", level: 2, type: "APPROVE", timestamp: "2026-01-20T14:30:00" }
 ];
 
 // ── GA-11: AUDIT LOGS TABLE ──
@@ -200,7 +200,7 @@ const initAuditLogs = () => [
   { id: "AUD-004", userId: "depthead", userName: "د. سعد المحمدي", action: "APPROVE", tableName: "reports", recordId: "RPT-001", details: "اعتماد GENERAL-2026-000001", createdAt: "2026-01-17T09:00:00", ip: "10.0.1.12" },
   { id: "AUD-005", userId: "director", userName: "د. خالد بن وصل الله الثمالي", action: "FINALIZE", tableName: "reports", recordId: "RPT-001", details: "إقفال نهائي GENERAL-2026-000001", createdAt: "2026-01-18T10:45:00", ip: "10.0.1.1" },
   { id: "AUD-006", userId: "director", userName: "د. خالد بن وصل الله الثمالي", action: "ISSUE", tableName: "reports", recordId: "RPT-001", details: "إصدار GENERAL-2026-000001", createdAt: "2026-01-18T11:00:00", ip: "10.0.1.1" },
-  { id: "AUD-007", userId: "dr.emad", userName: "د. عماد عمار الأتيهبي", action: "CREATE", tableName: "reports", recordId: "RPT-003", details: "إنشاء تقرير GENERAL-2026-000002 للمريض نورة سلطم غازي الزهراني", createdAt: "2026-02-03T09:15:00", ip: "10.0.1.45" },
+  { id: "AUD-007", userId: "dr.emad", userName: "د. عماد عمار الأتيهبي", action: "CREATE", tableName: "reports", recordId: "RPT-003", details: "إنشاء تقرير GENERAL-2026-000002 للمريض نورة سلطم غازي الزهراني", createdAt: "2026-02-03T09:15:00", ip: "10.0.1.45" }
 ];
 
 const C = { bg: "#F0F2F5", sidebar: "#0A1628", sidebarHover: "#162240", sidebarActive: "#1E3A5F", primary: "#1D4ED8", primaryBg: "#EFF6FF", success: "#059669", successBg: "#ECFDF5", warning: "#D97706", warningBg: "#FFFBEB", danger: "#DC2626", dangerBg: "#FEF2F2", text: "#1F2937", textLight: "#6B7280", textMuted: "#9CA3AF", white: "#FFF", border: "#E5E7EB", borderLight: "#F3F4F6", accent: "#7C3AED" };
@@ -432,7 +432,7 @@ const ReportPreview = ({ report, open, onClose, patients, users, cfg }) => {
     // Watermark
     wm: { position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%) rotate(-35deg)", fontSize: 80, color: "rgba(0,0,0,.04)", fontWeight: 800, pointerEvents: "none", zIndex: 0, whiteSpace: "nowrap" },
     // Type badge
-    typeBadge: { padding: "3px 18px", border: "2px solid #000", fontWeight: 700, color: "#000", display: "inline-block" },
+    typeBadge: { padding: "3px 18px", border: "2px solid #000", fontWeight: 700, color: "#000", display: "inline-block" }
   };
 
   const PRINT_CSS = `@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');@page{size:A4;margin:10mm 12mm 12mm 12mm}*{box-sizing:border-box}body{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}table{border-collapse:collapse}`;
@@ -948,7 +948,7 @@ const ViewReportPage = ({ report, setPage, reports, setReports, setPreviewReport
     { lv: "إدخال البيانات", nm: enterer?.name, sub: enterer?.roleAr, st: "done", icon: "📝", ts: report.createdAt },
     { lv: "الطبيب المعالج (التوقيع)", nm: author?.name, sub: author?.specialty, st: report.signedAt ? "done" : report.status === "UnderReview" ? "current" : "pending", icon: "✍️", ts: report.signedAt },
     { lv: "الاعتماد", nm: approver?.name || "رئيس القسم / المدير الطبي", sub: approver?.roleAr || "", st: ["Approved", "Final", "Issued"].includes(report.status) ? "done" : report.status === "Signed" ? "current" : "pending", icon: "✅", ts: report.approvedAt },
-    { lv: "الإقفال والإصدار", nm: issuer?.name || "مدير المجمع", sub: issuer?.roleAr || "", st: report.status === "Issued" ? "done" : ["Final", "Approved"].includes(report.status) ? "current" : "pending", icon: "📤", ts: report.issuedAt },
+    { lv: "الإقفال والإصدار", nm: issuer?.name || "مدير المجمع", sub: issuer?.roleAr || "", st: report.status === "Issued" ? "done" : ["Final", "Approved"].includes(report.status) ? "current" : "pending", icon: "📤", ts: report.issuedAt }
   ];
 
   return (<div>
@@ -1379,7 +1379,7 @@ export default function App() {
     { id: "manage-depts", icon: "🏥", label: "الأقسام والتخصصات" },
     { id: "_sep2", sep: true, label: "النظام" },
     { id: "facility-settings", icon: "⚙️", label: "إعدادات المنشأة" },
-    { id: "audit", icon: "🔍", label: "سجل التدقيق", badge: auditLogs.length },
+    { id: "audit", icon: "🔍", label: "سجل التدقيق", badge: auditLogs.length }
   ];
   const pc = reports.filter(r => ["UnderReview", "Signed", "Approved"].includes(r.status)).length;
   const sw = sidebarCollapsed ? 70 : 270;

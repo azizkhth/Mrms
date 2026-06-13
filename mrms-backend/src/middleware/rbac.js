@@ -15,7 +15,7 @@ const requireRole = (...roles) => (req, res, next) => {
       message: 'ليس لديك الصلاحية المطلوبة',
       message_en: `Required role: ${roles.join(' or ')}`,
       required: roles,
-      current: req.user.roles,
+      current: req.user.roles
     });
   }
   next();
@@ -32,7 +32,7 @@ const requirePermission = (...perms) => (req, res, next) => {
     return res.status(403).json({
       success: false,
       message: 'ليس لديك الصلاحية المطلوبة',
-      required: perms,
+      required: perms
     });
   }
   next();

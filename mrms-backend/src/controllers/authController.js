@@ -62,12 +62,12 @@ const login = async (req, res, next) => {
       userId: user.id, username: user.username, userNameAr: user.full_name_ar,
       action: 'LOGIN', tableName: 'users', recordId: user.id,
       details: `تسجيل دخول: ${user.full_name_ar || user.username}`,
-      ipAddress: req.ip, userAgent: req.headers['user-agent'],
+      ipAddress: req.ip, userAgent: req.headers['user-agent']
     });
 
     return success(res, {
       token,
-      user: { id: user.id, username: user.username, fullNameAr: user.full_name_ar, fullNameEn: user.full_name_en },
+      user: { id: user.id, username: user.username, fullNameAr: user.full_name_ar, fullNameEn: user.full_name_en }
     }, 'تم تسجيل الدخول بنجاح');
   } catch (err) { next(err); }
 };
@@ -109,7 +109,7 @@ const logout = async (req, res, next) => {
     await logAudit({
       ...getAuditContext(req),
       action: 'LOGOUT', tableName: 'users', recordId: req.user.id,
-      details: `تسجيل خروج: ${req.user.fullNameAr || req.user.username}`,
+      details: `تسجيل خروج: ${req.user.fullNameAr || req.user.username}`
     });
     return success(res, null, 'تم تسجيل الخروج');
   } catch (err) { next(err); }

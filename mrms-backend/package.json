@@ -7,7 +7,9 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node src/seeds/seed.js",
-    "migrate": "node src/seeds/migrate.js"
+    "migrate": "node src/seeds/migrate.js",
+    "test": "jest --testPathPattern=governance",
+    "test:smoke": "jest --testPathPattern=smoke --testTimeout=30000"
   },
   "keywords": [
     "medical-reports",
@@ -32,5 +34,13 @@
     "pg": "^8.18.0",
     "qrcode": "^1.5.4",
     "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.1.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/tests"]
   }
 }

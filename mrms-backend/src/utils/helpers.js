@@ -33,8 +33,8 @@ const paginated = (res, { rows, total, page, limit }) => {
       total,
       page: parseInt(page),
       limit: parseInt(limit),
-      pages: Math.ceil(total / limit),
-    },
+      pages: Math.ceil(total / limit)
+    }
   });
 };
 

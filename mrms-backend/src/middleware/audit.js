@@ -50,7 +50,7 @@ const getAuditContext = (req) => ({
   userNameAr: req.user?.fullNameAr,
   ipAddress: req.ip || req.connection?.remoteAddress,
   userAgent: req.headers?.['user-agent'],
-  sessionId: req.headers?.['x-session-id'],
+  sessionId: req.headers?.['x-session-id']
 });
 
 /**

@@ -11,7 +11,7 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD || 'password',
   max: parseInt(process.env.DB_MAX_CONNECTIONS || '20'),
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  connectionTimeoutMillis: 5000
 });
 
 pool.on('error', (err) => {
